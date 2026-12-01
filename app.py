@@ -122,7 +122,7 @@ def boundary_edges(vertices, triangles):
     edges = {}
     for t, tri in enumerate(triangles):
         for i in range(3):
-            edge = tuple(sorted((tri[i], tri[(i + 1) % 3])))
+            edge = tuple(sorted((int(tri[i]), int(tri[(i + 1) % 3]))))
             if edge not in edges:
                 edges[edge] = [t]
             else:
@@ -407,6 +407,19 @@ with right:
                 fig.colorbar(field, ax=ax, label="u")
                 fig.tight_layout(pad=0.5)
                 st.pyplot(fig, width=330)
+                plt.close(fig)
+
+                # Просторова поверхня розв’язку.
+                fig = plt.figure(figsize=(6, 4.5))
+                ax = fig.add_subplot(111, projection="3d")
+                ax.plot_trisurf(vertices[:, 0], vertices[:, 1], u, triangles=triangles,
+                                cmap="viridis", edgecolor="gray", linewidth=0.3)
+                ax.set_xlabel("x")
+                ax.set_ylabel("y")
+                ax.set_zlabel("u")
+                ax.set_title("Поверхня розв’язку")
+                fig.tight_layout()
+                st.pyplot(fig, width=490)
                 plt.close(fig)
 
                 st.write(f"Мінімум u: {u.min():.6f}; максимум u: {u.max():.6f}")
